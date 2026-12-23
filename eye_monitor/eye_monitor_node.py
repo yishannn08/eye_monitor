@@ -22,7 +22,7 @@ class EyeMonitorNode(Node):
         self.last_log_time = 0.0
         self.log_interval = 0.5
 
-        log_dir = os.path.expanduser('~/eye_logs')
+        log_dir = os.path.expanduser('~/ros2_ws/src/eye_monitor/eye_logs')
         os.makedirs(log_dir, exist_ok=True)
         stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         self.csv_path = os.path.join(log_dir, f'plr_{stamp}.csv')
