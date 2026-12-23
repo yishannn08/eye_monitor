@@ -4,7 +4,7 @@ package_name = 'eye_monitor'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.0.1',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='momoko',
     maintainer_email='s25c1065ne@chibatech.ac.jp',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='A closed-loop ROS 2 pupil tracking and PLR (Pupillary Light Reflex) monitoring package inspired by EyeLoop.',
+    license='BSD-3-Clause',
     extras_require={
         'test': [
             'pytest',
