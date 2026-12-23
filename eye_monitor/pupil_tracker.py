@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 CHAI YI SHAN
+# SPDX-License-Identifier: BSD-3-Clause
+
 from collections import deque
 import cv2
 import numpy as np
