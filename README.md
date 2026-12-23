@@ -40,15 +40,16 @@ This package provides two ROS 2 nodes and a plotting utility:
 1. Clone this repository into your ROS 2 workspace `src` directory:
 
 ```bash
-$ cd ~/ros2_ws/src$ git clone [https://github.com/yishannn08/eye_monitor.git](https://github.com/yishannn08/eye_monitor.git)
-```bash
+$ cd ~/ros2_ws/src$ git clone https://github.com/yishannn08/eye_monitor.git
+```
 
 1. Build the package and source the workspace:
 
 ```bash
 $ cd ~/ros2_ws
-$ colcon build --packages-select eye_monitor$ source install/setup.bash
-```bash
+$ colcon build --packages-select eye_monitor
+$ source install/setup.bash
+```
 
 Camera Setup
 Linux
@@ -56,14 +57,14 @@ Check which video device index is assigned to your camera:
 
 ```bash
 $ ls /dev/video*
-```bash
+```
 
 By default, eye_camera_node opens /dev/video0. If your camera uses a different device (for example, /dev/video2), update the device index in eye_camera_node.py and rebuild:
 
 ```bash
 $ cd ~/ros2_ws
 $ colcon build --packages-select eye_monitor$ source install/setup.bash
-```bash
+```
 
 Windows (WSL2)
 List connected USB devices in Windows PowerShell (Administrator) and note your camera's BUSID:
@@ -81,7 +82,7 @@ Verify the camera device in WSL2:
 
 ```bash
 $ ls /dev/video*
-```bash
+```
 
 Usage
 Open three terminals (source the workspace in each terminal before running commands).
@@ -91,14 +92,14 @@ Open three terminals (source the workspace in each terminal before running comma
 ```bash
 $ source ~/ros2_ws/install/setup.bash
 $ ros2 run eye_monitor eye_camera_node
-```bash
+```
 
 2. Start the visualizer
 
 ```bash
 $ source ~/ros2_ws/install/setup.bash
 $ ros2 run rqt_image_view rqt_image_view /eye/debug_image
-```bash
+```
 
 Align both eyes inside the L and R guide boxes before starting the monitor node.
 
@@ -107,7 +108,7 @@ Align both eyes inside the L and R guide boxes before starting the monitor node.
 ```bash
 $ source ~/ros2_ws/install/setup.bash
 $ ros2 run eye_monitor eye_monitor_node
-```bash
+```
 
 CSV logs are saved automatically to ~/ros2_ws/src/eye_monitor/eye_logs/. Press Ctrl+C to stop recording.
 
@@ -115,7 +116,7 @@ CSV logs are saved automatically to ~/ros2_ws/src/eye_monitor/eye_logs/. Press C
 
 ```bash
 $ python3 ~/ros2_ws/src/eye_monitor/plot_plr.py
-```bash
+```
 
 The generated plot image (.png) is saved in the same directory as the CSV file.
 
