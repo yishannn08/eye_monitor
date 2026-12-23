@@ -1,0 +1,34 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/eye_monitor
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          rosdep update
+          rosdep install --from-paths ros2_ws/src --ignore-src -r -y
+
+      - name: Build package
+        run: |
+          . /opt/ros/jazzy/setup.sh
+          cd ros2_ws
+          colcon build --packages-select eye_monitor
+
+      - name: Run tests
+        run: |
+          . /opt/ros/jazzy/setup.sh
+          cd ros2_ws
+          colcon test --packages-select eye_monitor
+          colcon test-result --verbose
