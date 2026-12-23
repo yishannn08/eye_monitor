@@ -35,14 +35,14 @@ class PupilTracker:
             if len(largest) >= 5 and 25 < area < (box_w * box_h * 0.45):
                 ellipse = cv2.fitEllipse(largest)
                 (cx, cy), (axis_a, axis_b), _ = ellipse
-                radius = (axis_a + axis_b) / 4.0
-                center = (int(x1 + cx), int(y1 + cy))
-
-                cv2.circle(debug_frame, center, int(radius), (0, 0, 255), 2)
-                cv2.circle(debug_frame, center, 2, (0, 255, 0), -1)
-
-                box_color = (0, 255, 0)
-                hint_text = f'{label}: {radius:.1f}px'
+                r_candidate = (axis_a + axis_b) / 4.0
+                if 5.0 < r_candidate < 22.0:
+                    radius = r_candidate
+                    center = (int(x1 + cx), int(y1 + cy))
+                    cv2.circle(debug_frame, center, int(radius), (0, 0, 255), 2)
+                    cv2.circle(debug_frame, center, 2, (0, 255, 0), -1)
+                    box_color = (0, 255, 0)
+                    hint_text = f'{label}: {radius:.1f}px'
 
         cv2.rectangle(debug_frame, (x1, y1), (x2, y2), box_color, 2)
         cv2.putText(
