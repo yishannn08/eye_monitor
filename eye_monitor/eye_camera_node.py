@@ -10,17 +10,22 @@ class EyeCameraNode(Node):
     def __init__(self):
         super().__init__('eye_camera_node')
         self.declare_parameter('camera_index', 0)
-        self.declare_parameter('fps', 30.0)
+        self.declare_parameter('fps', 15.0)
 
         camera_index = int(self.get_parameter('camera_index').value)
         fps = float(self.get_parameter('fps').value)
 
-        self.cap = cv2.VideoCapture(camera_index)
+        self.cap = cv2.VideoCapture(camera_index, cv2.CAP_V4L2)
         if not self.cap.isOpened():
             self.get_logger().error(
                 f'Failed to open camera index {camera_index}'
             )
             raise RuntimeError('Camera open failed')
+
+        self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        self.cap.set(cv2.CAP_PROP_FPS, fps)
 
         self.bridge = CvBridge()
         self.pub = self.create_publisher(Image, '/eye/image_raw', 10)
