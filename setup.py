@@ -15,7 +15,9 @@ setup(
     zip_safe=True,
     maintainer='momoko',
     maintainer_email='s25c1065ne@chibatech.ac.jp',
-    description='A closed-loop ROS 2 pupil tracking and PLR (Pupillary Light Reflex) monitoring package inspired by EyeLoop.',
+    description='A closed-loop ROS 2 pupil tracking and PLR'
+                '(Pupillary Light Reflex) monitoring package inspired by EyeLoop.'
+　　),
     license='BSD-3-Clause',
     extras_require={
         'test': [
