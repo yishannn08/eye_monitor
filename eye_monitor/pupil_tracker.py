@@ -1,14 +1,19 @@
+from collections import deque
 import cv2
 import numpy as np
 
 
 class PupilTracker:
 
-    def __init__(self, calibration_frames=30, constriction_threshold=-0.15):
+    def __init__(self, calibration_frames=30, constriction_threshold=-0.15, smooth_window=5):
         self.calibration_frames = calibration_frames
         self.constriction_threshold = constriction_threshold
         self.baseline_samples = {'L': [], 'R': []}
         self.baseline_radius = {'L': None, 'R': None}
+        self.history = {
+            'L': deque(maxlen=smooth_window),
+            'R': deque(maxlen=smooth_window),
+        }
 
     def _detect_in_box(self, gray_frame, debug_frame, x1, y1, x2, y2, label):
         box_w = x2 - x1
@@ -18,14 +23,13 @@ class PupilTracker:
         blurred = cv2.GaussianBlur(roi, (7, 7), 0)
         min_val = int(np.min(blurred))
         _, thresh = cv2.threshold(
-            blurred, min_val + 25, 255, cv2.THRESH_BINARY_INV
+            blurred, min_val + 30, 255, cv2.THRESH_BINARY_INV
         )
         contours, _ = cv2.findContours(
             thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
         )
 
         radius = None
-        center = None
         box_color = (0, 255, 255)
         hint_text = f'{label}: align eye'
 
@@ -36,7 +40,7 @@ class PupilTracker:
                 ellipse = cv2.fitEllipse(largest)
                 (cx, cy), (axis_a, axis_b), _ = ellipse
                 r_candidate = (axis_a + axis_b) / 4.0
-                if 5.0 < r_candidate < 22.0:
+                if 5.0 < r_candidate < 24.0:
                     radius = r_candidate
                     center = (int(x1 + cx), int(y1 + cy))
                     cv2.circle(debug_frame, center, int(radius), (0, 0, 255), 2)
@@ -80,8 +84,12 @@ class PupilTracker:
         if radius_px is None:
             return 'NO_EYE', 0.0
 
+        self.history[side].append(radius_px)
+        smooth_r = float(np.mean(self.history[side]))
+
         if self.baseline_radius[side] is None:
-            self.baseline_samples[side].append(radius_px)
+            if smooth_r >= 12.0:
+                self.baseline_samples[side].append(smooth_r)
             if len(self.baseline_samples[side]) >= self.calibration_frames:
                 self.baseline_radius[side] = float(
                     np.median(self.baseline_samples[side])
@@ -89,7 +97,7 @@ class PupilTracker:
                 return 'CALIBRATED', 0.0
             return 'CALIBRATING', 0.0
 
-        change = (radius_px - self.baseline_radius[side]) / self.baseline_radius[side]
+        change = (smooth_r - self.baseline_radius[side]) / self.baseline_radius[side]
         if change <= self.constriction_threshold:
             return 'CONSTRICTED', change
         return 'NORMAL', change
