@@ -40,7 +40,8 @@ This package provides two ROS 2 nodes and a plotting utility:
 1. Clone this repository into your ROS 2 workspace `src` directory:
 
 ```bash
-$ cd ~/ros2_ws/src$ git clone https://github.com/yishannn08/eye_monitor.git
+$ cd ~/ros2_ws/src
+$ git clone https://github.com/yishannn08/eye_monitor.git
 ```
 
 1. Build the package and source the workspace:
@@ -51,8 +52,9 @@ $ colcon build --packages-select eye_monitor
 $ source install/setup.bash
 ```
 
-Camera Setup
-Linux
+## Camera Setup
+### Linux
+
 Check which video device index is assigned to your camera:
 
 ```bash
@@ -63,20 +65,24 @@ By default, eye_camera_node opens /dev/video0. If your camera uses a different d
 
 ```bash
 $ cd ~/ros2_ws
-$ colcon build --packages-select eye_monitor$ source install/setup.bash
+$ colcon build --packages-select eye_monitor
+$ source install/setup.bash
 ```
 
-Windows (WSL2)
+### Windows (WSL2)
+
 List connected USB devices in Windows PowerShell (Administrator) and note your camera's BUSID:
 
-PowerShell
+```PowerShell
 > usbipd list
+```
 
 Bind and attach the camera to WSL2 (replace <BUSID> with your camera's ID):
 
-PowerShell
+```PowerShell
 > usbipd bind --busid <BUSID>
 > usbipd attach --wsl --busid <BUSID>
+```
 
 Verify the camera device in WSL2:
 
@@ -84,7 +90,7 @@ Verify the camera device in WSL2:
 $ ls /dev/video*
 ```
 
-Usage
+## Usage
 Open three terminals (source the workspace in each terminal before running commands).
 
 1. Start the camera node
@@ -120,7 +126,8 @@ $ python3 ~/ros2_ws/src/eye_monitor/plot_plr.py
 
 The generated plot image (.png) is saved in the same directory as the CSV file.
 
-License
+## License
+
 This software package is licensed under the BSD-3-Clause License.
 
 © 2026 CHAI YI SHAN
