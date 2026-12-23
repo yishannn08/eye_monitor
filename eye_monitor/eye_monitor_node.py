@@ -2,15 +2,15 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import csv
+from datetime import datetime
 import os
 import time
-from datetime import datetime
+
+from cv_bridge import CvBridge
+from eye_monitor.pupil_tracker import PupilTracker
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
-from cv_bridge import CvBridge
-from eye_monitor.pupil_tracker import PupilTracker
-
 
 class EyeMonitorNode(Node):
 
