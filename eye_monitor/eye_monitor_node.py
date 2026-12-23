@@ -1,4 +1,7 @@
+import csv
+import os
 import time
+from datetime import datetime
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
@@ -18,7 +21,21 @@ class EyeMonitorNode(Node):
         self.debug_pub = self.create_publisher(Image, '/eye/debug_image', 10)
         self.last_log_time = 0.0
         self.log_interval = 0.5
-        self.get_logger().info('EyeMonitorNode (dual eye box) started.')
+
+        log_dir = os.path.expanduser('~/eye_logs')
+        os.makedirs(log_dir, exist_ok=True)
+        stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+        self.csv_path = os.path.join(log_dir, f'plr_{stamp}.csv')
+        self.csv_file = open(self.csv_path, mode='w', newline='')
+        self.csv_writer = csv.writer(self.csv_file)
+        self.csv_writer.writerow([
+            'timestamp', 'elapsed_s',
+            'l_radius_px', 'l_change_pct', 'l_status',
+            'r_radius_px', 'r_change_pct', 'r_status'
+        ])
+        self.start_time = time.time()
+
+        self.get_logger().info(f'EyeMonitorNode started. Saving CSV to: {self.csv_path}')
 
     def image_callback(self, msg):
         gray = self.bridge.imgmsg_to_cv2(msg, desired_encoding='mono8')
@@ -28,6 +45,18 @@ class EyeMonitorNode(Node):
         s_right, c_right = self.tracker.update_and_evaluate('R', r_right)
 
         now = time.time()
+        elapsed = now - self.start_time
+        self.csv_writer.writerow([
+            f'{now:.3f}',
+            f'{elapsed:.2f}',
+            f'{r_left:.2f}' if r_left is not None else '',
+            f'{c_left * 100:.2f}' if r_left is not None else '',
+            s_left,
+            f'{r_right:.2f}' if r_right is not None else '',
+            f'{c_right * 100:.2f}' if r_right is not None else '',
+            s_right,
+        ])
+
         if now - self.last_log_time >= self.log_interval:
             self.last_log_time = now
             l_str = (
@@ -43,6 +72,11 @@ class EyeMonitorNode(Node):
         debug_msg = self.bridge.cv2_to_imgmsg(debug_frame, encoding='bgr8')
         debug_msg.header = msg.header
         self.debug_pub.publish(debug_msg)
+
+    def destroy_node(self):
+        if hasattr(self, 'csv_file') and not self.csv_file.closed:
+            self.csv_file.close()
+        super().destroy_node()
 
 
 def main(args=None):
@@ -60,4 +94,3 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()
-
