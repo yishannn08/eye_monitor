@@ -13,7 +13,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='momoko',
+    maintainer='CHAI YI SHAN',
     maintainer_email='s25c1065ne@chibatech.ac.jp',
     description=(
         'A closed-loop ROS 2 pupil tracking and PLR '

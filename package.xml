@@ -4,7 +4,7 @@
   <name>eye_monitor</name>
   <version>0.0.0</version>
   <description>A closed-loop ROS 2 pupil tracking and PLR (Pupillary Light Reflex) monitoring package inspired by EyeLoop.</description>
-  <maintainer email="s25c1065ne@chibatech.ac.jp">momoko</maintainer>
+  <maintainer email="s25c1065ne@chibatech.ac.jp">CHAI YI SHAN</maintainer>
   <license>BSD-3-Clause</license>
 
   <depend>rclpy</depend>
