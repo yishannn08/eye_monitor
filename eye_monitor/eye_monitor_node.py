@@ -13,7 +13,6 @@ from rclpy.node import Node
 from sensor_msgs.msg import Image
 
 
-
 class EyeMonitorNode(Node):
 
     def __init__(self):
