@@ -44,7 +44,7 @@ $ cd ~/ros2_ws/src
 $ git clone https://github.com/yishannn08/eye_monitor.git
 ```
 
-1. Build the package and source the workspace:
+2. Build the package and source the workspace:
 
 ```bash
 $ cd ~/ros2_ws
