@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 
 files = sorted(glob.glob(os.path.expanduser('~/ros2_ws/src/eye_monitor/eye_logs/plr_*.csv')))
 if not files:
-    print('No CSV files found in ~/eye_logs/')
+    print('No CSV files found in ~/ros2_ws/src/eye_monitor/eye_logs/')
     raise SystemExit(1)
 
 latest_csv = files[-1]
