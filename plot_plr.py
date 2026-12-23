@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 CHAI YI SHAN
+# SPDX-License-Identifier: BSD-3-Clause
+
 import csv
 import glob
 import os
